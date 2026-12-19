@@ -1,4 +1,4 @@
-"""Extract structured invoice & statement records from raw PDF text or PDF files."""
+"""Extract structured invoice & statement records to styled Excel (.xlsx), CSV, and JSON."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import argparse
 import csv
 import json
 import re
-from datetime import datetime
 from pathlib import Path
 
 MONTH_MAP = {
@@ -62,6 +61,7 @@ def parse_records(raw_text: str) -> list[dict]:
             vendor = vendor_pipe.group(1).strip()
         else:
             vendor = "Unknown Counterparty"
+
         amount = float(money_matches[-1].replace(",", "")) if money_matches else 0.0
         flagged = bool(re.search(r"MISSING", chunk, re.IGNORECASE))
 
@@ -84,8 +84,43 @@ def export_csv(records: list[dict], out_path: Path) -> None:
         writer.writerows(records)
 
 
+def export_xlsx(records: list[dict], out_path: Path) -> None:
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Extracted Invoices"
+    headers = ["Ref ID", "Counterparty", "Date (ISO)", "Amount (USD)", "Audit Status"]
+    ws.append(headers)
+
+    hdr_fill = PatternFill("solid", fgColor="0F766E")
+    hdr_font = Font(bold=True, color="FFFFFF")
+    for cell in ws[1]:
+        cell.fill = hdr_fill
+        cell.font = hdr_font
+
+    ok_fill = PatternFill("solid", fgColor="DCFCE7")
+    warn_fill = PatternFill("solid", fgColor="FEF3C7")
+
+    for rec in records:
+        ws.append([rec["ref_id"], rec["counterparty"], rec["date"], rec["amount_usd"], rec["audit_status"]])
+        row_idx = ws.max_row
+        ws.cell(row=row_idx, column=4).number_format = "$#,##0.00"
+        status_cell = ws.cell(row=row_idx, column=5)
+        status_cell.fill = ok_fill if rec["audit_status"] == "Verified" else warn_fill
+
+    ws.freeze_panes = "A2"
+    for col in ws.columns:
+        max_len = max(len(str(c.value or "")) for c in col)
+        ws.column_dimensions[col[0].column_letter].width = min(max_len + 4, 42)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out_path)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Extract structured invoice/statement data to CSV & JSON.")
+    parser = argparse.ArgumentParser(description="Extract structured invoice/statement data to Excel, CSV, and JSON.")
     parser.add_argument("--input", type=Path, default=Path("sample_data/raw_invoices.txt"))
     parser.add_argument("--output", type=Path, default=Path("sample_data/extracted_invoices.csv"))
     args = parser.parse_args()
@@ -93,8 +128,9 @@ def main() -> None:
     raw_text = read_pdf_text(args.input)
     records = parse_records(raw_text)
     export_csv(records, args.output)
+    export_xlsx(records, args.output.with_suffix(".xlsx"))
     args.output.with_suffix(".json").write_text(json.dumps(records, indent=2), encoding="utf-8")
-    print(f"[DONE] Extracted {len(records)} records -> {args.output}")
+    print(f"[DONE] Extracted {len(records)} records -> {args.output}, .xlsx, .json")
 
 
 if __name__ == "__main__":

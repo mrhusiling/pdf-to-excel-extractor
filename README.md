@@ -1,24 +1,26 @@
 # PDF-to-Excel Invoice & Statement Extractor
 
+[![CI](https://github.com/mrhusiling/pdf-to-excel-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/mrhusiling/pdf-to-excel-extractor/actions/workflows/ci.yml)
+
 **Author:** Raymond Hu ([github.com/mrhusiling](https://github.com/mrhusiling)) | **Interactive Demo:** [mrhusiling.github.io/#demo-pdf](https://mrhusiling.github.io/#demo-pdf)
 
-Deterministic Python pipeline that parses multi-page PDFs (via `pdfplumber`) or raw text dumps into Excel-ready `.csv` and `.json`, with automatic ISO date normalization and missing-field audit flags.
+Deterministic Python pipeline that parses multi-page PDFs (via `pdfplumber`) or raw text dumps into **styled Excel (`.xlsx`)**, `utf-8-sig` **CSV**, and **JSON**, with automatic ISO date normalization and missing-field audit flags.
 
 ## Features
 
 - Multi-format date normalization (`12/04/2026`, `Dec 05, 2026`, `07-12-2026` → `YYYY-MM-DD`)
-- Numeric currency extraction & `utf-8-sig` (Excel-safe BOM) CSV output
+- Styled `openpyxl` Excel export (frozen header, currency formatting `$#,##0.00`, status color coding, auto column widths)
 - Explicit `Review Needed` audit flags instead of silently dropping incomplete documents
 
 ## Quick Start
 
 ```bash
+pip install -r requirements.txt
 python extract_pdfs.py
-# Or parse a real PDF (after `pip install -r requirements.txt`):
-python extract_pdfs.py --input path/to/invoices.pdf --output out/invoices.csv
+python -m unittest discover -s tests -v
 ```
 
-## Sample Output (`sample_data/extracted_invoices.csv`)
+## Sample Output (`sample_data/extracted_invoices.csv` & `.xlsx`)
 
 > Note: Sample entity names and IDs are masked with `**` to demonstrate NDA-compliant privacy handling.
 
