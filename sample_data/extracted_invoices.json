@@ -1,0 +1,37 @@
+[
+  {
+    "ref_id": "#2026-08**",
+    "counterparty": "Ac** Su**** Co.",
+    "date": "2026-12-04",
+    "amount_usd": 583.2,
+    "audit_status": "Verified"
+  },
+  {
+    "ref_id": "#2026-0842",
+    "counterparty": "No******* Lo******* LLC",
+    "date": "2026-12-05",
+    "amount_usd": 1248.4,
+    "audit_status": "Verified"
+  },
+  {
+    "ref_id": "#2026-0843",
+    "counterparty": "Ap** Pa******* Corp",
+    "date": "2026-12-06",
+    "amount_usd": 890.5,
+    "audit_status": "Review Needed"
+  },
+  {
+    "ref_id": "#2026-0844",
+    "counterparty": "Bl****** Te** Partners",
+    "date": "2026-12-07",
+    "amount_usd": 2150.0,
+    "audit_status": "Verified"
+  },
+  {
+    "ref_id": "#2026-0845",
+    "counterparty": "Ha**** Cu**** Print",
+    "date": "2026-12-09",
+    "amount_usd": 415.75,
+    "audit_status": "Verified"
+  }
+]

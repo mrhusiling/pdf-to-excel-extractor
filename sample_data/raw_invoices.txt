@@ -1,0 +1,14 @@
+[Page 1/5] INVOICE #2026-08** | Vendor: Ac** Su**** Co. | Date: 12/04/2026
+Line: Industrial Widget-A x12 @ $45.00 ... Tax: $43.20 | Total Due: $583.20 [TAX-ID: US-94***]
+
+[Page 2/5] INVOICE #2026-0842 | Vendor: No******* Lo******* LLC | Date: Dec 05, 2026
+Freight Batch #NW-** | Subtotal $1,160.00 | Tax $88.40 | Total Due: $1,248.40 [TAX-ID: US-77***]
+
+[Page 3/5] INVOICE #2026-0843 | Vendor: Ap** Pa******* Corp | Date: 2026/12/06
+Corrugated Pallets (40 units) ... Net 30 | Total Due: $890.50 [MISSING TAX-ID]
+
+[Page 4/5] INVOICE #2026-0844 | Vendor: Bl****** Te** Partners | Date: 07-12-2026
+Annual API Seat License x4 | Total Due: $2,150.00 [TAX-ID: US-31***]
+
+[Page 5/5] INVOICE #2026-0845 | Vendor: Ha**** Cu**** Print | Date: Dec 09, 2026
+Label Rolls 50k ... Total Due: $415.75 [TAX-ID: US-55***]
